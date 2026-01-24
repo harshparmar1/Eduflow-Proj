@@ -219,10 +219,16 @@ import { useGetUsersAllCoursesQuery } from "@/redux/features/courses/courseApi";
                           </div>
                         )}
                         {error && (
-                          <div className="w-full items-center justify-center flex gap-3 text-black mt-32">
-                            <div>An error occurred.</div>
+                          <div className="w-full items-center justify-center flex flex-col gap-3 text-red-600 mt-4 p-3 bg-red-50 rounded-lg border border-red-200">
+                            <div className="font-semibold">Error:</div>
+                            <div className="text-sm text-center">
+                              {error?.message || 
+                               error?.error?.message || 
+                               (typeof error === 'string' ? error : error?.toString()) || 
+                               "An error occurred. Please try again."}
+                            </div>
                             <button
-                              className="underline"
+                              className="underline text-blue-600 hover:text-blue-800 mt-2"
                               type="button"
                               onClick={() => {
                                 reload();

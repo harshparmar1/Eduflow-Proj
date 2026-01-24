@@ -82,10 +82,10 @@
     "zod": "^3.23.8"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
+    "dev": "npx next dev",
+    "build": "npx next build",
+    "start": "npx next start",
+    "lint": "npx next lint",
     "vite": "vite"
   },
   "eslintConfig": {
